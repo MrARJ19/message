@@ -1,0 +1,416 @@
+<!DOCTYPE html>
+
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Mima's Weekly Schedule</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --cream: #f5f0e8;
+      --warm-white: #faf8f4;
+      --blush: #e8c9b8;
+      --dusty-rose: #c9897a;
+      --terra: #a85f50;
+      --sage: #8a9e8c;
+      --sage-light: #c4d4c6;
+      --charcoal: #2e2a26;
+      --mocha: #6b4e3d;
+      --gold: #c9a96e;
+      --shadow: rgba(46,42,38,0.1);
+    }
+
+```
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+body {
+  background-color: var(--cream);
+  font-family: 'DM Mono', monospace;
+  color: var(--charcoal);
+  min-height: 100vh;
+  padding: 40px 20px 60px;
+  background-image:
+    radial-gradient(ellipse at 10% 10%, rgba(201,169,110,0.12) 0%, transparent 50%),
+    radial-gradient(ellipse at 90% 80%, rgba(138,158,140,0.15) 0%, transparent 50%),
+    radial-gradient(ellipse at 50% 50%, rgba(232,201,184,0.08) 0%, transparent 70%);
+}
+
+header {
+  text-align: center;
+  margin-bottom: 48px;
+  animation: fadeDown 0.8s ease both;
+}
+
+header .eyebrow {
+  font-family: 'DM Mono', monospace;
+  font-size: 10px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--dusty-rose);
+  margin-bottom: 10px;
+}
+
+header h1 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(42px, 7vw, 72px);
+  font-weight: 300;
+  color: var(--charcoal);
+  line-height: 1;
+  letter-spacing: -0.01em;
+}
+
+header h1 em {
+  font-style: italic;
+  color: var(--dusty-rose);
+}
+
+header .sub {
+  font-size: 10px;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--mocha);
+  margin-top: 12px;
+  opacity: 0.7;
+}
+
+.divider {
+  width: 60px;
+  height: 1px;
+  background: linear-gradient(to right, transparent, var(--gold), transparent);
+  margin: 16px auto;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+.day-card {
+  border-radius: 16px;
+  padding: 24px 20px;
+  position: relative;
+  overflow: hidden;
+  animation: fadeUp 0.6s ease both;
+  transition: transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.day-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 40px var(--shadow);
+}
+
+/* Work days */
+.work-day {
+  background: var(--charcoal);
+  color: var(--cream);
+}
+.work-day::before {
+  content: '';
+  position: absolute;
+  top: -30px; right: -30px;
+  width: 100px; height: 100px;
+  border-radius: 50%;
+  background: rgba(201,137,122,0.15);
+}
+
+/* Free days */
+.free-day {
+  background: var(--warm-white);
+  border: 1px solid rgba(201,169,110,0.3);
+  box-shadow: 0 4px 20px var(--shadow);
+}
+
+/* Sunday — long shift */
+.sunday {
+  background: linear-gradient(135deg, var(--terra) 0%, var(--mocha) 100%);
+  color: var(--cream);
+}
+
+.day-label {
+  font-family: 'DM Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  margin-bottom: 6px;
+  opacity: 0.6;
+}
+
+.day-name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 28px;
+  font-weight: 400;
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.work-day .day-name,
+.sunday .day-name { color: var(--blush); }
+.free-day .day-name { color: var(--charcoal); }
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  padding: 4px 10px;
+  border-radius: 20px;
+  margin-bottom: 16px;
+  font-family: 'DM Mono', monospace;
+}
+
+.work-day .badge {
+  background: rgba(232,201,184,0.15);
+  color: var(--blush);
+  border: 1px solid rgba(232,201,184,0.2);
+}
+
+.sunday .badge {
+  background: rgba(245,240,232,0.15);
+  color: var(--cream);
+  border: 1px solid rgba(245,240,232,0.2);
+}
+
+.free-day .badge {
+  background: var(--sage-light);
+  color: var(--mocha);
+  border: 1px solid rgba(138,158,140,0.3);
+}
+
+.time-block {
+  font-size: 16px;
+  font-family: 'Cormorant Garamond', serif;
+  font-weight: 600;
+  margin-bottom: 4px;
+  letter-spacing: 0.02em;
+}
+
+.work-day .time-block,
+.sunday .time-block { color: var(--gold); }
+.free-day .time-block { color: var(--terra); }
+
+.time-note {
+  font-size: 9px;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  opacity: 0.5;
+  margin-bottom: 16px;
+}
+
+.activities {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.activities li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  font-size: 10.5px;
+  line-height: 1.5;
+  letter-spacing: 0.05em;
+}
+
+.activities li .dot {
+  width: 5px;
+  height: 5px;
+  border-radius: 50%;
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+.work-day .dot { background: var(--dusty-rose); }
+.sunday .dot { background: var(--blush); }
+.free-day .dot { background: var(--sage); }
+
+.work-day .activities li { opacity: 0.75; }
+.sunday .activities li { opacity: 0.85; }
+.free-day .activities li { color: var(--mocha); opacity: 0.85; }
+
+/* stagger animations */
+.day-card:nth-child(1) { animation-delay: 0.05s; }
+.day-card:nth-child(2) { animation-delay: 0.12s; }
+.day-card:nth-child(3) { animation-delay: 0.19s; }
+.day-card:nth-child(4) { animation-delay: 0.26s; }
+.day-card:nth-child(5) { animation-delay: 0.33s; }
+.day-card:nth-child(6) { animation-delay: 0.40s; }
+.day-card:nth-child(7) { animation-delay: 0.47s; }
+
+.legend {
+  display: flex;
+  justify-content: center;
+  gap: 24px;
+  margin-top: 40px;
+  flex-wrap: wrap;
+  animation: fadeUp 0.8s 0.5s ease both;
+}
+
+.legend-item {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 9px;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--mocha);
+  opacity: 0.6;
+}
+
+.legend-dot {
+  width: 8px; height: 8px;
+  border-radius: 50%;
+}
+
+@keyframes fadeDown {
+  from { opacity: 0; transform: translateY(-20px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(24px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+```
+
+  </style>
+</head>
+<body>
+
+  <header>
+    <p class="eyebrow">Weekly Planner</p>
+    <h1><em>Mima's</em> Schedule</h1>
+    <div class="divider"></div>
+    <p class="sub">Work &amp; Personal Balance</p>
+  </header>
+
+  <div class="grid">
+
+```
+<!-- SUNDAY -->
+<div class="day-card sunday">
+  <p class="day-label">Day 01</p>
+  <p class="day-name">Sunday</p>
+  <span class="badge">⚑ Work Day</span>
+  <p class="time-block">8:00 AM – 8:00 PM</p>
+  <p class="time-note">12-hour shift</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Long shift — eat a solid breakfast before heading in</li>
+    <li><span class="dot"></span>Pack a nourishing lunch & snacks</li>
+    <li><span class="dot"></span>Evening wind-down routine after work</li>
+  </ul>
+</div>
+
+<!-- MONDAY -->
+<div class="day-card work-day">
+  <p class="day-label">Day 02</p>
+  <p class="day-name">Monday</p>
+  <span class="badge">⚑ Work Day</span>
+  <p class="time-block">12:00 PM – 8:00 PM</p>
+  <p class="time-note">Afternoon shift</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Relaxed morning — sleep in a little</li>
+    <li><span class="dot"></span>Light breakfast & personal time before noon</li>
+    <li><span class="dot"></span>Decompress after shift</li>
+  </ul>
+</div>
+
+<!-- TUESDAY -->
+<div class="day-card work-day">
+  <p class="day-label">Day 03</p>
+  <p class="day-name">Tuesday</p>
+  <span class="badge">⚑ Work Day</span>
+  <p class="time-block">12:00 PM – 8:00 PM</p>
+  <p class="time-note">Afternoon shift</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Morning for self-care or errands before noon</li>
+    <li><span class="dot"></span>Prep for the week ahead</li>
+    <li><span class="dot"></span>Wind down after work</li>
+  </ul>
+</div>
+
+<!-- WEDNESDAY -->
+<div class="day-card free-day">
+  <p class="day-label">Day 04</p>
+  <p class="day-name">Wednesday</p>
+  <span class="badge">✦ Free Day</span>
+  <p class="time-block">All Day Free</p>
+  <p class="time-note">Rest & recharge</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Sleep in — no alarm</li>
+    <li><span class="dot"></span>Hobby time: reading, crafts, music, etc.</li>
+    <li><span class="dot"></span>Leisurely lunch with family or a friend</li>
+    <li><span class="dot"></span>Evening self-care ritual</li>
+  </ul>
+</div>
+
+<!-- THURSDAY -->
+<div class="day-card free-day">
+  <p class="day-label">Day 05</p>
+  <p class="day-name">Thursday</p>
+  <span class="badge">✦ Free Day</span>
+  <p class="time-block">All Day Free</p>
+  <p class="time-note">Social & fun</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Plan a social outing or family hangout</li>
+    <li><span class="dot"></span>Explore a hobby or creative project</li>
+    <li><span class="dot"></span>Treat yourself — café, walk, or movie</li>
+    <li><span class="dot"></span>Gentle evening routine</li>
+  </ul>
+</div>
+
+<!-- FRIDAY -->
+<div class="day-card work-day">
+  <p class="day-label">Day 06</p>
+  <p class="day-name">Friday</p>
+  <span class="badge">⚑ Work Day</span>
+  <p class="time-block">12:00 PM – 8:00 PM</p>
+  <p class="time-note">Afternoon shift</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Easy morning routine — you've got time</li>
+    <li><span class="dot"></span>Celebrate the end of the work week</li>
+    <li><span class="dot"></span>Late evening to unwind or socialize</li>
+  </ul>
+</div>
+
+<!-- SATURDAY -->
+<div class="day-card free-day">
+  <p class="day-label">Day 07</p>
+  <p class="day-name">Saturday</p>
+  <span class="badge">✦ Free Day</span>
+  <p class="time-block">All Day Free</p>
+  <p class="time-note">Weekend recharge</p>
+  <ul class="activities">
+    <li><span class="dot"></span>Fun weekend activity — outing, brunch, nature</li>
+    <li><span class="dot"></span>Quality time with loved ones</li>
+    <li><span class="dot"></span>Indulge a hobby or passion project</li>
+    <li><span class="dot"></span>Rest up before Sunday's long shift</li>
+  </ul>
+</div>
+```
+
+  </div>
+
+  <div class="legend">
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--terra);"></div>
+      Long Shift (12hr)
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--charcoal);"></div>
+      Afternoon Shift
+    </div>
+    <div class="legend-item">
+      <div class="legend-dot" style="background: var(--sage);"></div>
+      Free Day
+    </div>
+  </div>
+
+</body>
+</html>
